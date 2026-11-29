@@ -3241,3 +3241,41 @@ This repository is configured for Git LFS but 'git-lfs' was not found on your pa
 
 error: failed to push some refs to 'https://github.com/vineetkumar58/cicd-order-service'
 $ git add .
+$ git commit -m 'feat: initial CI/CD pipeline'
+[main 551ce7b] feat: initial CI/CD pipeline
+ 10 files changed, 3528 insertions(+)
+ create mode 100644 .devcontainer/devcontainer.json
+ create mode 100644 .dockerignore
+ create mode 100644 .github/workflows/ci-cd.yml
+ create mode 100644 .gitignore
+ create mode 100644 Dockerfile
+ create mode 100644 k8s/deployment.yaml
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/cloudlab/app/OrderApplication.java
+ create mode 100644 src/test/java/com/cloudlab/app/OrderApplicationTest.java
+ create mode 100644 verification-log.txt
+$ git push origin main
+To https://github.com/vineetkumar58/cicd-order-service
+   74bc652..551ce7b  main -> main
+$ gh run list --limit 3
+completed	success	feat: initial CI/CD pipeline	Cloud-Native CI/CD Pipeline	main	push	46270276295	2m11s	2026-11-29T13:58:39Z
+$ git diff --stat
+ src/main/java/com/cloudlab/app/OrderApplication.java |  2 +-
+ verification-log.txt                                 | 19 +++++++++++++++++++
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+$ git add .
+$ git commit -m 'test: break status to trigger CI gate'
+[test/broken-status 1467682] test: break status to trigger CI gate
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+$ git push -u origin test/broken-status
+remote: 
+remote: Create a pull request for 'test/broken-status' on GitHub by visiting:        
+remote:      https://github.com/vineetkumar58/cicd-order-service/pull/new/test/broken-status        
+remote: 
+To https://github.com/vineetkumar58/cicd-order-service
+ * [new branch]      test/broken-status -> test/broken-status
+branch 'test/broken-status' set up to track 'origin/test/broken-status'.
+$ gh pr checks
+Stage 1: Compile & JUnit 5 Quality Gate	fail	13s	https://github.com/vineetkumar58/cicd-order-service/actions/runs/46270807851/job/141371063866	
+Stage 2: Build & Publish Immutable Image	skipping	0	https://github.com/vineetkumar58/cicd-order-service/actions/runs/46270807851/job/141371136569	
+Stage 3: Rolling Deployment & Smoke Verification	skipping	0	https://github.com/vineetkumar58/cicd-order-service/actions/runs/46270807851/job/141371137111	

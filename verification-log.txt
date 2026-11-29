@@ -3094,7 +3094,8 @@ $ docker build -t order-service:1.0.0-local .
 $ docker run -d --name test-order -p 8080:8080 -e APP_VERSION=1.0.0-local order-service:1.0.0-local
 b86834a15a6be87a66da28eb564802743e7b72a5ed24dd91aa2e35a05dee7325
 $ curl -s http://localhost:8080/api/v1/status
-{"service":"order-service","version":"1.0.0-local","status":"OPERATIONAL"}$ docker exec test-order whoami
+{"service":"order-service","version":"1.0.0-local","status":"OPERATIONAL"}
+$ docker exec test-order whoami
 appuser
 $ docker rm -f test-order
 test-order
@@ -3158,7 +3159,8 @@ NAME                            READY   STATUS    RESTARTS   AGE
 order-service-8bcdd4784-b8pkt   1/1     Running   0          40s
 order-service-8bcdd4784-wfh95   1/1     Running   0          40s
 $ curl -s http://localhost:8081/api/v1/status
-{"version":"1.0.0-local","status":"OPERATIONAL","service":"order-service"}$ kubectl describe deploy order-service
+{"version":"1.0.0-local","status":"OPERATIONAL","service":"order-service"}
+$ kubectl describe deploy order-service
 Name:                   order-service
 Namespace:              default
 CreationTimestamp:      Sun, 29 Nov 2026 13:47:02 +0000
@@ -3206,7 +3208,8 @@ NAME                            READY   STATUS    RESTARTS   AGE
 order-service-8bcdd4784-b8pkt   1/1     Running   0          99s
 order-service-8bcdd4784-wfh95   1/1     Running   0          99s
 $ curl -s http://localhost:8081/api/v1/status
-{"version":"1.0.0-local","service":"order-service","status":"OPERATIONAL"}$ kubectl set image deployment/order-service order-service=order-service:broken-tag
+{"version":"1.0.0-local","service":"order-service","status":"OPERATIONAL"}
+$ kubectl set image deployment/order-service order-service=order-service:broken-tag
 deployment.apps/order-service image updated
 $ kubectl get pods
 NAME                            READY   STATUS             RESTARTS   AGE
@@ -3214,7 +3217,8 @@ order-service-8bcdd4784-b8pkt   1/1     Running            0          3m41s
 order-service-8bcdd4784-wfh95   1/1     Running            0          3m41s
 order-service-d68976b47-c7745   0/1     ImagePullBackOff   0          25s
 $ curl -s http://localhost:8081/api/v1/status
-{"version":"1.0.0-local","status":"OPERATIONAL","service":"order-service"}$ kubectl rollout undo deployment/order-service
+{"version":"1.0.0-local","status":"OPERATIONAL","service":"order-service"}
+$ kubectl rollout undo deployment/order-service
 Warning: resource deployments/order-service was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
 deployment.apps/order-service rolled back
 $ kubectl rollout status deployment/order-service --timeout=120s

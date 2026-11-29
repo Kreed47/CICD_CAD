@@ -1,0 +1,9 @@
+{
+  "name": "Cloud-Native CI/CD Lab Environment",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby": false },
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": { "minikube": "none" }
+  },
+  "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y maven && curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash"
+}
